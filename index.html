@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Free Fire AI</title>
+  <style>
+    body { font-family: Arial; background:#111; color:#fff; text-align:center; }
+    #chat { width:90%; max-width:500px; margin:auto; margin-top:20px; }
+    input { width:70%; padding:10px; }
+    button { padding:10px; }
+    .msg { margin:10px; }
+  </style>
+</head>
+<body>
+
+<h1>🔥 Free Fire AI</h1>
+
+<div id="chat"></div>
+
+<input id="input" placeholder="Ask about Free Fire..." />
+<button onclick="send()">Send</button>
+
+<script>
+let apiKey = ""; // 🔑 यहाँ future में API डाल सकते हो
+let model = "free-fire-model"; // 🤖 model name change कर सकते हो
+
+function isFreeFireQuestion(text) {
+  const keywords = ["free fire", "ff", "garena", "character", "gun", "rank"];
+  return keywords.some(k => text.toLowerCase().includes(k));
+}
+
+function getFreeFireAnswer(q) {
+  q = q.toLowerCase();
+
+  if(q.includes("what is free fire")) {
+    return "Free Fire is a popular battle royale game developed by Garena.";
+  }
+
+  if(q.includes("how to play")) {
+    return "You land on an island, collect weapons, and survive till the end to win.";
+  }
+
+  if(q.includes("best character")) {
+    return "Some popular characters are Alok, Chrono, and DJ Alok.";
+  }
+
+  if(q.includes("gun")) {
+    return "Popular guns include MP40, M1014, and AK47.";
+  }
+
+  return "Free Fire is an exciting survival game with many characters, skills, and weapons!";
+}
+
+function send() {
+  let input = document.getElementById("input").value;
+  let chat = document.getElementById("chat");
+
+  chat.innerHTML += "<div class='msg'>🧑: " + input + "</div>";
+
+  let reply;
+
+  if(isFreeFireQuestion(input)) {
+    reply = getFreeFireAnswer(input);
+  } else {
+    reply = "I don’t know about that. Ask me only about Free Fire.";
+  }
+
+  chat.innerHTML += "<div class='msg'>🤖: " + reply + "</div>";
+}
+</script>
+
+</body>
+</html>
